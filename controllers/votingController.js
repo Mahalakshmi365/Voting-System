@@ -3,7 +3,7 @@ import Candidate from '../models/candidate.js'
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 import { sendWinnerEmail } from "../utilities/mail.js"
-import Vote from "../models/Vote.js";
+import Vote from "../models/vote.js";
 
 
 // 1. REGISTER VOTER
@@ -472,14 +472,14 @@ const addVoter = async (req, res) => {
     try {
         const { name, email, password } = req.body;
 
-        // 🔍 Validation
+        
         if (!name || !email || !password) {
             return res.status(400).json({
                 message: "All fields are required"
             });
         }
 
-        // 🔍 Check existing voter
+     
         const existingVoter = await Voter.findOne({ email });
 
         if (existingVoter) {
@@ -488,11 +488,11 @@ const addVoter = async (req, res) => {
             });
         }
 
-        // ✅ Create voter
+       
         const voter = new Voter({
             name,
             email,
-            password   // (you can hash later if needed)
+            password   
         });
 
         await voter.save();
